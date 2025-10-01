@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infográfico do Motogrupo | Guia de Conduta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #1a1a1a;
+        }
+        .font-condensed {
+            font-family: 'Roboto Condensed', sans-serif;
+        }
+        .card {
+            background-color: #2D2D2D;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            border: 1px solid #444;
+        }
+        .diagram-moto {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #1a1a1a;
+            margin-bottom: 2rem; /* Espaçamento entre as motos */
+        }
+        .road-lane {
+            /* Removemos flex-col e items-center daqui */
+            border-left: 4px dashed #666;
+            border-right: 4px dashed #666;
+            padding: 0 20px;
+            width: 100px; /* Largura para simular a faixa */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .flow-line::after {
+            content: '▼';
+            color: #FFC700;
+            font-size: 24px;
+            margin: 10px 0;
+        }
+        .flow-item:last-child .flow-line::after {
+            content: '';
+        }
+    </style>
+</head>
+<body class="text-white">
+    <!-- Palette Name: Energetic & Playful (Adapted) -->
+    <!-- Narrative Plan: Start with core rules (speed/formation), detail roles, cover safety/conduct, and end with a checklist. -->
+    <!-- Visualization Choices: Big Number for speed (Inform), HTML/CSS Diagram for formation (Organize), HTML/CSS Flowchart for roles (Organize), Table for signals (Organize), Lists with Unicode for conduct (Organize). -->
+    <!-- Confirmation: NO SVG and NO MERMAID JS were used in this file. -->
+
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-condensed text-[#FFC700] uppercase tracking-wider">🏍️ Guia de Conduta do Motoclube</h1>
+            <p class="text-lg text-gray-300 mt-2">Bem-vindo(a)! Pilote com segurança, honra e irmandade.</p>
+        </header>
+
+        <section id="regras-ouro" class="card">
+            <h2 class="text-2xl md:text-3xl font-condensed text-[#FF6B6B] mb-6 text-center">1. Regras de Ouro: Velocidade e Formação</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <div class="flex flex-col justify-center items-center text-center p-12 bg-gray-800 rounded-lg">
+                    <h3 class="text-xl font-bold text-[#4ECDC4] mb-2">Velocidade de Cruzeiro</h3>
+                    <p class="text-6xl font-condensed text-white my-4">100-110</p>
+                    <p class="text-2xl font-condensed text-white">km/h</p>
+                    <p class=" text-justify text- text-gray-400 mt-4">Manter o comboio coeso e reduzir riscos é a prioridade. Nessa velocidade, a maioria das motos consegue acompanhar sem problemas.</p>
+                </div>
+
+                <div class="text-center p-6 bg-gray-800 rounded-lg">
+                    <h3 class="text-xl font-bold text-[#4ECDC4] mb-4">Formação Padrão</h3>
+                    <div class="flex justify-center">
+                        <!-- Removida a classe space-y-8 do road-lane e movida para o diagram-moto -->
+                        <div class="road-lane">
+                            <!-- MOTO 1: Esquerda (self-start) -->
+                            <div class="diagram-moto bg-[#FFC700] self-start ml-5">🏍️</div>
+                            <!-- MOTO 2: Direita (self-end) -->
+                            <div class="diagram-moto bg-[#FFC700] self-end mr-5">🏍️</div>
+                            <!-- MOTO 3: Esquerda (self-start) -->
+                            <div class="diagram-moto bg-[#FFC700] self-start ml-5">🏍️</div>
+                        </div>
+                    </div>
+                    <p class="text-lg font-bold text-white mt-4">Zigue-Zague (Escalonada)</p>
+                    <p class="text-gray-400 mt-2">Maximize o espaço de frenagem e evite o ponto cego. Use a regra do "mil e um, mil e dois, mil e três".</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="posicoes" class="card">
+            <h2 class="text-2xl md:text-3xl font-condensed text-[#FF6B6B] mb-6 text-center">2. Posição e Funções no Comboio</h2>
+            <div class="flex flex-col items-center">
+
+                <div class="flow-item w-full md:w-2/3">
+                    <div class="p-4 bg-[#FFC700] text-black rounded-lg text-center">
+                        <p class="font-bold text-lg">Líder (Road Captain/Presidente)</p>
+                        <p class="text-sm">Determina a velocidade e a rota do comboio.</p>
+                    </div>
+                    <div class="flow-line flex justify-start pl-4 md:pl-0 md:justify-center"></div>
+                </div>
+
+                <div class="flow-item w-full md:w-2/3">
+                    <div class="p-4 bg-gray-700 rounded-lg text-center">
+                        <p class="font-bold text-lg">Demais membros / Visitantes</p>
+                        <p class="text-sm">Visitantes sempre no meio, protegidos pelo grupo. É aqui que vão as motos de menor potência!</p>
+                    </div>
+                    <div class="flow-line flex justify-end pr-4 md:pr-0 md:justify-center"></div>
+                </div>
+                
+                <div class="flow-item w-full md:w-2/3">
+                     <div class="p-4 bg-gray-700 rounded-lg text-center">
+                        <p class="font-bold text-lg">Motos de Alta CC</p>
+                        <p class="text-sm">Podem sair e retornar (sinalizando) do comboio, sempre com segurança!</p>
+                    </div>
+                    <div class="flow-line flex justify-start pl-4 md:pl-0 md:justify-center"></div>
+                </div>
+
+                <div class="flow-item w-full md:w-2/3">
+                    <div class="p-4 bg-[#FF6B6B] text-black rounded-lg text-center">
+                        <p class="font-bold text-lg">Ferrolho</p>
+                        <p class="text-sm">É o "Guardião" do Grupo: determina quando ultrapassar, quando retornar e mantém a coesão do comboio</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="conduta" class="card">
+            <h2 class="text-2xl md:text-3xl font-condensed text-[#FF6B6B] mb-6 text-center">3. Normas de Segurança e Conduta</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold text-[#4ECDC4] mb-4">A. Conduta e Respeito</h3>
+                    <ul class="space-y-3 text-gray-300">
+                        <li class="flex items-start"><span class="mr-3 text-red-500">🚫</span> <strong>Proibido Avacalhar:</strong>&nbsp;&nbsp; Nada de pilotagem agressiva, &nbsp;&nbsp;cortada de giro ou condutas  &nbsp;&nbsp;desrespeitosas.</li>
+                        <li class="flex items-start"><span class="mr-3 text-yellow-500">↔️</span> <strong>Ultrapassagens:</strong>&nbsp;&nbsp;Sinalize, faça de forma segura &nbsp;&nbsp;e retorne à sua posição.</li>
+                        <li class="flex items-start"><span class="mr-3 text-blue-400">📣</span> <strong>Alerta:</strong> &nbsp;&nbsp; É sua responsabilidade sinalizar &nbsp;&nbsp;perigos para quem vem atrás.</li>
+                        <li class="flex items-start"><span class="mr-3 text-green-400">📋</span> <strong>Documentação:</strong>&nbsp;&nbsp;  Habilitação e documento da &nbsp;&nbsp;moto sempre em dia!</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold text-[#4ECDC4] mb-4">B. Comunicação e Sinalização</h3>
+                     <table class="w-full text-left text-sm text-gray-300">
+                        <thead class="bg-gray-800 text-gray-200 uppercase">
+                            <tr>
+                                <th class="p-2">Sinal</th>
+                                <th class="p-2">Descrição</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="border-b border-gray-700">
+                                <td class="p-2 font-medium">Braço Esquerdo à direita ou à esquerda</td>
+                                <td class="p-2">Curva/mudança de faixa.</td>
+                            </tr>
+                             <tr class="border-b border-gray-700 bg-gray-900">
+                                <td class="p-2 font-medium">Braço Esquerdo com mão para cima e girando</td>
+                                <td class="p-2">Radar de velocidade.</td>
+                            </tr>
+                            <tr class="border-b border-gray-700">
+                                <td class="p-2 font-medium">Perna esticada à direita ou à esquerda</td>
+                                <td class="p-2">Indica buraco/obstáculo na pista.</td>
+                            </tr>
+                             <tr class="border-b border-gray-700 bg-gray-900">
+                                <td class="p-2 font-medium">Braço esquerdo a 90º esticando e voltando</td>
+                                <td class="p-2">Quebra molas</td>
+                            </tr>
+                            <tr>
+                                <td class="p-2 font-medium">Mão apontando para o tanque</td>
+                                <td class="p-2">Abastecer.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="checklist" class="card">
+            <h2 class="text-2xl md:text-3xl font-condensed text-[#FF6B6B] mb-6 text-center">Prepare-se: Check-list Rápido</h2>
+            <div class="flex flex-col md:flex-row justify-around text-center">
+                <div class="p-4">
+                    <p class="text-5xl mb-2">🏍️</p>
+                    <h3 class="text-xl font-bold text-[#FFC700]">MOTO</h3>
+                    <p class="text-gray-300">Óleo, pneus, luzes e freios.</p>
+                </div>
+                <div class="p-4">
+                    <p class="text-5xl mb-2">👤</p>
+                    <h3 class="text-xl font-bold text-[#FFC700]">PILOTO</h3>
+                    <p class="text-gray-300">Equipamento: capacete, luva, sapato fechado, roupa adequada</p>
+                </div>
+                <div class="p-4">
+                    <p class="text-5xl mb-2">🧠</p>
+                    <h3 class="text-xl font-bold text-[#FFC700]">MENTE</h3>
+                    <p class="text-gray-300">Descansado e calmo. Nada de viajar cansado ou irritado</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center text-gray-500 mt-12 pb-4">
+            <p>Pilote com responsabilidade.</p>
+            <p>NATIVUS ON ROAD 2025</p>
+        </footer>
+    </div>
+<script>
+    Chart.defaults.plugins.tooltip.callbacks.title = function(tooltipItems) {
+        const item = tooltipItems[0];
+        if (!item) return '';
+        let label = item.chart.data.labels[item.dataIndex];
+        if (Array.isArray(label)) {
+            return label.join(' ');
+        }
+        return label;
+    };
+</script>
+</body>
+</html>
